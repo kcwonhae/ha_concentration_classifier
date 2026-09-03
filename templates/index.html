@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HA Concentration Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="eyebrow">FIRST-ECHO RANDOM FOREST</div>
+      <h1>HA Concentration Classifier</h1>
+      <p class="subtitle">초음파 CSV 파일을 업로드하면 첫 번째 반사파를 분석해 HA 농도를 분류합니다.</p>
+    </section>
+
+    <section class="upload-card" id="dropZone" tabindex="0" role="button" aria-label="CSV 파일 업로드">
+      <input id="fileInput" type="file" accept=".csv,text/csv" hidden />
+      <button class="plus-button" id="plusButton" type="button" aria-label="파일 선택">+</button>
+      <h2 id="dropTitle">CSV 파일을 여기에 업로드 해주세요</h2>
+      <p id="dropSub">파일을 끌어다 놓거나 + 버튼을 눌러 선택하세요.</p>
+      <div class="file-pill hidden" id="filePill">
+        <span class="file-dot"></span>
+        <span id="fileName"></span>
+      </div>
+    </section>
+
+    <section class="status-card hidden" id="statusCard">
+      <div class="spinner" id="spinner"></div>
+      <div>
+        <strong id="statusTitle">CSV 분석 중</strong>
+        <p id="statusText">첫 번째 반사파 {{ first_echo_start|int }}–{{ first_echo_end|int }} μs 구간을 추출하고 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="result-card hidden" id="resultCard">
+      <div class="result-topline">PREDICTION RESULT</div>
+      <div class="result-main">
+        <div>
+          <p class="result-label">예측된 HA 농도</p>
+          <div class="prediction" id="prediction">-</div>
+        </div>
+        <div class="confidence-wrap">
+          <span>모델 확률</span>
+          <strong id="confidence">-</strong>
+        </div>
+      </div>
+
+      <div class="bars" id="probabilityBars"></div>
+
+      <div class="chart-card">
+        <div class="chart-heading">
+          <div>
+            <strong>분석된 첫 번째 반사파</strong>
+            <span id="echoInfo">{{ first_echo_start|int }}–{{ first_echo_end|int }} μs</span>
+          </div>
+          <span id="pointsInfo"></span>
+        </div>
+        <canvas id="waveCanvas"></canvas>
+      </div>
+
+      <button class="secondary-button" id="anotherButton" type="button">다른 CSV 분석하기</button>
+    </section>
+
+    <section class="error-card hidden" id="errorCard">
+      <strong>파일을 분석하지 못했습니다.</strong>
+      <p id="errorText"></p>
+      <button class="secondary-button" id="retryButton" type="button">다시 선택하기</button>
+    </section>
+
+    <footer>Supported classes · HA 0% / 1% / 2% / 3%</footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
